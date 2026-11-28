@@ -37,3 +37,7 @@ The NPN example uses a constant VBE, fixed forward-active β, and a constant sat
 ## Load lines and response views
 
 The transistor examples show DC and midband AC load lines through the calculated operating point. The optional AC load is coupled through an ideal capacitor: open at DC and a short at the modeled signal frequency. The AC line represents a linear load constraint, not a complete large-signal simulation. RC includes the value at one time constant; RLC includes normalized two-cycle steady-state waveforms.
+
+## Transistor design library
+
+The transistor bench links to five fixed layouts: a BJT fixed-bias circuit, BJT divider bias, BJT input coupling, BJT input/output coupling, and a MOSFET divider-biased coupled stage. The divider is reduced to its Thévenin equivalent and the BJT model includes loading by base current. Capacitors are open for DC. The library reports the DC operating point only; it does not yet simulate capacitor frequency response or provide arbitrary wiring.
