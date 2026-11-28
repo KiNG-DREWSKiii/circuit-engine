@@ -1,6 +1,6 @@
 # Circuit Lens
 
-An interactive circuit learning prototype with four guided examples: a voltage divider, two-node resistive network, RC transient, and series RLC response.
+An interactive circuit learning prototype with four guided examples: a voltage divider, two-node resistive network, RC transient, series RLC response, and fixed NPN BJT and NMOS DC bias circuits.
 
 ## Run locally
 
@@ -29,3 +29,7 @@ Push this project to a GitHub repository with a `main` branch. In the repository
 The DC solver supports ideal independent voltage/current sources and resistors. The RC response assumes ideal components and an instantaneous switch to a fixed source or ground. The RLC response assumes an ideal series circuit in sinusoidal steady state, with output across the resistor. These are fixed examples, not a general schematic editor or simulator. Current references are fixed; negative current indicates the opposite physical direction.
 
 This is a prototype: equation links highlight whole equations rather than individual terms; the RLC view does not yet include input/output waveform plots; the switch is described rather than drawn as a moving contact; and branch inspection and voltage overlays are partial.
+
+## Transistor examples
+
+The NPN example uses a constant VBE, fixed forward-active β, and a constant saturation voltage. The enhancement NMOS example uses a long-channel square-law model without channel-length modulation or body effect. Both select a consistent DC operating region. They are educational approximations, not SPICE models or arbitrary transistor-circuit solvers.
