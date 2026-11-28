@@ -14,3 +14,10 @@ export function mosfet(vdd:number,vg:number,rd:number,vt:number,k:number){
  // The square-law triode current increases monotonically on 0 ≤ VDS ≤ Vov.
  let lo=0,hi=Math.min(vdd,overdrive);for(let i=0;i<80;i++){const mid=(lo+hi)/2;const residual=(vdd-mid)/rd-k*(overdrive*mid-mid*mid/2);if(residual>0)lo=mid;else hi=mid}const vds=(lo+hi)/2;return {id:(vdd-vds)/rd,vds,region:'triode',overdrive};
 }
+/** Load line for an ideal AC-grounded supply and a capacitor-coupled resistive load.
+ * The coupling capacitor is open for DC and an ideal short in the midband AC model. */
+export function loadLines(supply:number,resistance:number,qVoltage:number,qCurrent:number,load:number|null){
+ if(![supply,resistance,qVoltage,qCurrent].every(Number.isFinite)||supply<=0||resistance<=0||qVoltage<0||qCurrent<0||load!==null&&(!Number.isFinite(load)||load<=0))throw Error('Load-line values must be finite and resistances positive.');
+ const rac=load===null?resistance:resistance*load/(resistance+load);
+ return {dcIntercept:supply/resistance,rac,acVoltageIntercept:qVoltage+qCurrent*rac,acCurrentIntercept:qCurrent+qVoltage/rac,dcResidual:supply-qVoltage-qCurrent*resistance};
+}

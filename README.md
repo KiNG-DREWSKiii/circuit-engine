@@ -33,3 +33,7 @@ This is a prototype: equation links highlight whole equations rather than indivi
 ## Transistor examples
 
 The NPN example uses a constant VBE, fixed forward-active β, and a constant saturation voltage. The enhancement NMOS example uses a long-channel square-law model without channel-length modulation or body effect. Both select a consistent DC operating region. They are educational approximations, not SPICE models or arbitrary transistor-circuit solvers.
+
+## Load lines and response views
+
+The transistor examples show DC and midband AC load lines through the calculated operating point. The optional AC load is coupled through an ideal capacitor: open at DC and a short at the modeled signal frequency. The AC line represents a linear load constraint, not a complete large-signal simulation. RC includes the value at one time constant; RLC includes normalized two-cycle steady-state waveforms.
